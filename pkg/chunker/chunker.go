@@ -42,14 +42,14 @@ func ChunkMarkdown(source []byte) []Chunk {
 				})
 				currentContent.Reset()
 			}
-			
+
 			// Extract new heading text
 			currentHeading = string(node.Text(source))
 
 		case *ast.Paragraph:
 			currentContent.Write(node.Text(source))
 			currentContent.WriteString("\n\n")
-		
+
 		case *ast.FencedCodeBlock:
 			currentContent.WriteString("```\n")
 			for i := 0; i < node.Lines().Len(); i++ {
@@ -62,7 +62,7 @@ func ChunkMarkdown(source []byte) []Chunk {
 			currentContent.WriteString("- ")
 			// The content of the list item will be handled by its children (usually a Paragraph)
 			// But we need to avoid double newlines, so this is a simplified approach for MVP
-		
+
 		case *ast.Text:
 			// Fallback text extraction if not captured by Paragraph
 			// We skip standard text traversal because Paragraph/Heading block level handling is cleaner
